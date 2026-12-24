@@ -1,12 +1,8 @@
-# UAE Government Ecosystem Map — Behind Mira, Through Every Ministry, to the Person
+# Beyond Mira — to Health Insurance in the Era of Mira
 
-Start behind Mira, the UAE Government Concierge Agent (Cabinet-approved 25 Nov 2026, first public phase March 2027 — announced, not live), then go forward through every federal ministry and authority, to the services, and to the citizen, resident, patient and business. A mirror of the whole sector so every professional can find their place.
+Start beyond Mira (AI infrastructure: Cabinet, FedAI, National AI Gateway, GovAI, 17 partners, models, cloud/chips/energy/data centres, law, sovereign arms G42/Core42/MGX/Mubadala/Khazna), then Mira (UAE Government Concierge Agent, Cabinet-approved 25 Nov 2026, first public phase March 2027 — announced, not live), then MOHAP and its arms (EHS, EDE, Riayati, SKMCA Ajman, DHA/DoH), then Ministry of Economy & Tourism and its arms, then the whole UAE (ministries/authorities/services), ending with health insurance in the era of Mira (Central Bank supervision, insurers, TPAs incl. Nextcare, Daman/PureHealth, precertification, claims adjudication, Shafafiya/eClaimLink, Malaffi/NABIDH, Aani/Jaywan, patient/member, professional).
 
-Layers: 0 Behind Mira (Cabinet, National Committee, Minister of State for AI, AI Decree-Law, FedAI, National AI Gateway, GovAI, 17 partners, models) → 1 Mira → 2 Ministries (Cabinet list 24 Dec 2026 + Higher Education flagged) → 3 Federal authorities (Cabinet list + EDE and reported AI & Data Authority flagged) → 4 Services (Mira Lab, 8 Dec 2026) → 5 People.
-
-- 83 players, 110 documented relationships, each with verb, date, status, confidence and source. Announced is never shown as operating; unknowns are labelled unknown.
-- Entities marked demonstrated showcased services at Mira Lab; others are instructed to connect, timelines unpublished.
-- Health and health insurance deepen industry by industry from here.
-- Data: `Behind_Mira_2026-12-24.md`, `Ministries_Authorities_2026-12-24.md`, `America_Data_2026-12-24.md`, `China_UAE_Data_2026-12-24.md`.
-
+- 108 players, 137 documented relationships, each verb/date/status/confidence/source. Announced never shown as operating; unknowns labelled unknown (Mira model, per-partner roles, Mira claims role, Stargate live status, specific payer-TPA pairings).
+- SKMCA governed by The Medical Office (PureHealth) / operated with SEHA — not EHS; MOHAP regulates in Ajman.
+- Data: Behind_Mira_2026-12-24.md, Ministries_Authorities_2026-12-24.md, America_Data_2026-12-24.md, China_UAE_Data_2026-12-24.md.
 Live: https://uae-ai-brain-map.vercel.app
