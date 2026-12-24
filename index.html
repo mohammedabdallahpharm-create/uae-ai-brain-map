@@ -1,354 +1,213 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>UAE AI Ecosystem Map — Infrastructure, AI Capabilities, Industries</title>
+<title>UAE Health &amp; Insurance Ecosystem Map — From the Patient Screen to the Last Point</title>
+<meta name="description" content="A documented map of the UAE health and health-insurance sector: from the patient and member screen, through services, payers, platforms and regulators, to government and external relationships. By Mohammed Abdallah.">
 <style>
-:root{--bg:#0d1512;--panel:#14201a;--line:#2a3d33;--text:#eef3ef;--muted:#a9bcb0;--gold:#c9a86a;--cn:#e07a5f;--ae:#7fb069;--us:#6a9cc6}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
-header{padding:28px 32px 10px}h1{margin:0;font-size:34px;letter-spacing:.2px}.sub{color:var(--muted);max-width:980px;line-height:1.6;margin-top:8px;font-size:17px}
-.by{color:var(--gold);font-size:13px;text-transform:uppercase;letter-spacing:1.4px}
-.controls{display:flex;flex-wrap:wrap;gap:8px;padding:14px 32px;align-items:center}
-button{background:#1b2b22;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:12px 18px;cursor:pointer;font-size:16px;min-height:48px}
-button.active{background:var(--gold);color:#171207;border-color:var(--gold);font-weight:600}
-button:hover{border-color:var(--gold)} .hint{color:var(--muted);font-size:15px;margin-left:6px}
-main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;padding:0 24px 24px}
-@media(max-width:980px){main{grid-template-columns:1fr;padding:0 10px 20px}header{padding:22px 16px 6px}h1{font-size:30px}.controls{padding:12px 12px}section{padding:6px 16px 26px}aside{padding:18px 16px}}
-.mapwrap{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-svg{width:100%;height:auto;display:block;cursor:grab;touch-action:pan-y}svg:active{cursor:grabbing}
-aside{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;min-height:300px}
-aside h2{margin:0 0 6px;font-size:24px}.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:12px;color:var(--muted);margin:2px 4px 2px 0}
-.rel{border-top:1px solid var(--line);padding:12px 0;font-size:16.5px;line-height:1.55}.rel b{color:#fff}
-.meta{color:var(--muted);font-size:14.5px}.rel a{color:var(--gold)}
-section{padding:6px 32px 30px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-.card{background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:16px}.card h3{margin:0 0 6px;font-size:16px}
-.card p{color:var(--muted);line-height:1.5;margin:0;font-size:14px}.seq{color:var(--gold);font-size:12px;text-transform:uppercase;letter-spacing:1.2px}
-.note{color:var(--muted);line-height:1.65;max-width:1050px;font-size:16.5px}
-.node{cursor:pointer}.node text{fill:var(--text);font-weight:600;paint-order:stroke;stroke:#0d1512;stroke-width:4px;pointer-events:none}
-.dim{opacity:.13}.edge{fill:none;stroke-width:2}.edge.unknown{stroke:#d9534f;stroke-dasharray:5 5}
-.legend{display:flex;gap:16px;flex-wrap:wrap;padding:12px 16px;color:var(--muted);font-size:15px;border-top:1px solid var(--line)}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
-</style></head><body>
+:root{--bg:#07130f;--panel:#0d2018;--panel2:#10281d;--ink:#eef7f1;--muted:#a9c4b4;--gold:#d4af5a;--green:#2fbf71;--red:#e05252;--line:#234434;--chip:#143325}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.55}
+a{color:#8fd6ae}.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 80px}
+header{padding:34px 0 8px}.kicker{letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-size:13px;font-weight:700}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.12;margin:10px 0}.sub{color:var(--muted);max-width:760px;font-size:18px}
+.find{margin:26px 0 6px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.find h2{margin:0 0 4px;font-size:20px}.find p{margin:0 0 12px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:48px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:16px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--gold);color:#1a1405;border-color:var(--gold);font-weight:700}
+.journey{margin:22px 0 0;padding:0;list-style:none}
+.layer{position:relative;margin:0 0 14px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 16px 16px}
+.layer::before{content:"";position:absolute;left:34px;top:-14px;width:2px;height:14px;background:var(--gold)}
+.layer:first-child::before{display:none}
+.layer-head{display:flex;gap:14px;align-items:flex-start}
+.num{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:var(--gold);color:#1a1405;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px}
+.layer h2{margin:2px 0;font-size:23px;line-height:1.25}
+.layer .desc{color:var(--muted);margin:0 0 14px 52px}
+.nodes{display:flex;flex-wrap:wrap;gap:10px;margin-left:52px}
+.node{min-height:52px;padding:10px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--panel2);color:var(--ink);font-size:17px;font-weight:600;cursor:pointer;text-align:left}
+.node small{display:block;font-weight:400;color:var(--muted);font-size:13.5px}
+.node:hover{border-color:var(--gold)}
+.node.selected{border-color:var(--gold);background:#2a2110;box-shadow:0 0 0 2px var(--gold) inset}
+.node.connected{border-color:var(--green)}
+body.tracing .node,body.rolefilter .node{opacity:.28}
+body.tracing .node.selected,body.tracing .node.connected,body.rolefilter .node.inrole{opacity:1}
+body.rolefilter .node.inrole{border-color:var(--gold)}
+#panel{position:sticky;bottom:10px;margin-top:18px;background:#0a1c13;border:1.5px solid var(--gold);border-radius:18px;padding:18px;display:none;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+#panel.open{display:block}#panel h3{margin:0 40px 2px 0;font-size:24px}
+#panel .meta{color:var(--gold);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+#panel .role{color:var(--muted);margin:6px 0 12px}
+#close{position:absolute;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:20px;cursor:pointer}
+.rel{border-top:1px solid var(--line);padding:10px 0;font-size:16px}
+.rel .verb{color:var(--green);font-weight:700}.rel .facts{color:var(--muted);font-size:14.5px}
+.badge{display:inline-block;padding:1px 9px;border-radius:999px;border:1px solid var(--line);font-size:13px;margin-right:6px}
+.badge.unknown{border-color:var(--red);color:#ff9a9a}
+.method{margin-top:34px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.method h2{margin-top:0}.method li{margin:6px 0}
+footer{color:var(--muted);margin-top:26px;font-size:15px}
+@media(max-width:640px){body{font-size:16.5px}.nodes,.layer .desc{margin-left:0}.node{flex:1 1 44%;font-size:16.5px}}
+</style></head>
+<body><div class="wrap">
 <header>
-<div class="by">By Mohammed Abdallah · Evidence-based · Data as of 24 December 2026</div>
-<h1>UAE AI Ecosystem Map</h1>
-<p class="sub">Three connected ecosystems — China, the United Arab Emirates and the United States — shown in the order they were built:
-national infrastructure first, AI capabilities second, industry transformation third. Every relationship on this map is
-documented with a source, a date, a status and a confidence level. Where evidence is missing or conflicting, the map says so.</p>
+<div class="kicker">By Mohammed Abdallah · Evidence-based · Data as of 24 December 2026</div>
+<h1>UAE Health &amp; Insurance Ecosystem Map</h1>
+<p class="sub">From the patient and member screen to the last point. One documented journey through the sector — service, payer, platform, regulator, government, and the external relationships behind them — so every professional in it can find their place. Select any player to trace only its documented relationships.</p>
 </header>
-
-<div class="controls" id="controls">
-<button data-step="1">1 · Infrastructure</button>
-<button data-step="2" class="active">2 · + AI capabilities</button>
-<button data-step="3">3 · + Industries</button>
-<button id="reset">Reset view</button>
-<span class="hint">Tap a player to trace only its relationships and read the details below the map.</span>
-</div>
-
-<main>
-<div class="mapwrap">
-<svg id="map" viewBox="0 0 1500 920" role="img" aria-label="Network map of China, UAE and United States AI ecosystems">
-<defs>
-<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9a86a"/></marker>
-<marker id="arrU" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9534f"/></marker>
-</defs>
-<g id="viewport">
-<circle id="circ-cn" fill="rgba(224,122,95,.05)" stroke="#e07a5f" stroke-width="2.5" stroke-dasharray="8 8"/>
-<circle id="circ-ae" fill="rgba(127,176,105,.06)" stroke="#7fb069" stroke-width="2.5" stroke-dasharray="8 8"/>
-<circle id="circ-us" fill="rgba(106,156,198,.05)" stroke="#6a9cc6" stroke-width="2.5" stroke-dasharray="8 8"/>
-<text id="title-cn" text-anchor="middle" fill="#e07a5f" font-weight="800">CHINA</text>
-<text id="title-ae" text-anchor="middle" fill="#7fb069" font-weight="800">UNITED ARAB EMIRATES</text>
-<text id="title-us" text-anchor="middle" fill="#6a9cc6" font-weight="800">UNITED STATES</text>
-<g id="edges"></g><g id="nodes"></g>
-</g></svg>
-<div class="legend">
-<span><span class="dot" style="background:#e07a5f"></span>China</span>
-<span><span class="dot" style="background:#7fb069"></span>UAE</span>
-<span><span class="dot" style="background:#6a9cc6"></span>United States</span>
-<span>Arrows point from actor to recipient. Dashed red = unverified / unknown.</span>
-<span id="counts"></span>
-</div></div>
-
-<aside id="panel">
-<h2>How to read this map</h2>
-<p class="note">The default view is intentionally clean: players only, no relationship lines.
-Select any player and only its documented relationships appear, with direction, date, status,
-confidence and source. Select empty space or press Reset to clear.</p>
-<p class="note"><b>Layer 1 — Infrastructure:</b> chips and fabrication, cloud and data centres,
-energy, capital, government and regulation, universities.<br>
-<b>Layer 2 — AI capabilities:</b> model developers and applied-AI companies operating on that infrastructure.<br>
-<b>Layer 3 — Industries:</b> transformation by sector, documented one industry at a time (sequence below).</p>
-</aside>
-</main>
-
-<section>
-<h2>Industry layer — sequence</h2>
-<p class="note">Industries will be documented one by one, each with its own players, regulators, platforms and evidence.
-They are shown here as a sequence only; no sector detail is claimed until its research is complete.</p>
-<div class="cards">
-<div class="card"><div class="seq">Industry 01 · Next</div><h3>Health &amp; health insurance</h3><p>Regulators, health-information platforms, payers, third-party administrators and providers. Research scheduled; not yet mapped in detail.</p></div>
-<div class="card"><div class="seq">Industry 02 · Queued</div><h3>Finance &amp; insurance (other lines)</h3><p>Banking, payments and non-health insurance lines, on the same national infrastructure.</p></div>
-<div class="card"><div class="seq">Industry 03 · Queued</div><h3>Energy &amp; utilities</h3><p>Generation, grids and energy-sector AI adoption.</p></div>
-<div class="card"><div class="seq">Industry 04 · Queued</div><h3>Transport &amp; logistics</h3><p>Aviation, ports, rail and autonomous mobility.</p></div>
-<div class="card"><div class="seq">Industry 05 · Queued</div><h3>Government services</h3><p>Digital government platforms and public-sector AI deployment.</p></div>
-<div class="card"><div class="seq">Industry 06 · Queued</div><h3>Education &amp; research</h3><p>Universities, research institutes and talent pipelines.</p></div>
-</div>
+<section class="find" aria-label="Find your place">
+<h2>Find your place</h2>
+<p>Choose a role. The players you work with, and the layers above and below you, stay lit.</p>
+<div class="chips" id="roles"></div>
 </section>
-
-<section>
-<h2>Method and limits</h2>
-<p class="note">Starter dataset compiled 24 December 2026 from the research files in this repository
-(<i>America_Data_2026-12-24.md</i>, <i>China_UAE_Data_2026-12-24.md</i>). It is not an exhaustive census:
-China alone was reported to have more than 6,600 AI companies in June 2026. Announced capacity is never shown as operating.
-Known conflicts are preserved, including the unverified “$5bn China–UAE partnership” (drawn as unknown),
-Stargate UAE commissioning status, MGX fund amounts, and several United States deal sizes.
-Most sources are secondary reporting of filings and releases; primary sources should replace them before formal publication.</p>
+<ol class="journey" id="journey"></ol>
+<section id="panel" aria-live="polite">
+<button id="close" aria-label="Close details">✕</button>
+<div class="meta" id="p-meta"></div><h3 id="p-name"></h3><p class="role" id="p-role"></p><div id="p-rels"></div>
 </section>
-
+<section class="method"><h2>How to read this map</h2>
+<ul>
+<li>The journey runs upward: <strong>0 Patient / member → 1 Service → 2 Payer &amp; claims → 3 National platforms → 4 Regulators → 5 Government arms → 6 Federal government → 7 External relationships</strong> (United States and China).</li>
+<li>Every relationship carries a verb, a date, a status, a confidence level and a source. Announced is never shown as operating.</li>
+<li>Unverified relationships are labelled <span class="badge unknown">unknown</span> rather than omitted or presented as fact.</li>
+<li>Specific payer–TPA pairings vary by plan and are not drawn without a plan-level source.</li>
+<li>This is a documented starter map, not an exhaustive census. It grows layer by layer, industry by industry.</li>
+</ul></section>
+<footer>Starter dataset compiled 24 December 2026 from the sources linked on each relationship. Corrections with a primary source are welcome.</footer>
+</div>
 <script>
-// [id, name, country, layer(1 infra / 2 ai), role]
+const LAYERS=[
+{t:"Patient / member",d:"Where every journey in this sector begins: a person, a phone screen, an Emirates ID, an insurance card."},
+{t:"Service",d:"Where care is delivered. Ajman example first, then the national provider landscape."},
+{t:"Payer & claims",d:"Who pays, who administers, and where precertification and claims decisions are made."},
+{t:"National platforms",d:"The shared digital infrastructure every service and claim passes through: identity, health records, e-claims, payments."},
+{t:"Regulators",d:"Who licenses, mandates and supervises each layer below."},
+{t:"Government arms — visible and less visible",d:"Operators, holding companies and sovereign capital behind the services."},
+{t:"Federal government",d:"The Cabinet and ministries that set policy for the whole system."},
+{t:"External relationships — the last point",d:"The United States and China: chips, cloud, models and capital the UAE ecosystem connects to."}];
 const NODES=[
-["cn-huawei","Huawei","cn",1,"Ascend accelerators, HiSilicon, Huawei Cloud, Pangu models"],
-["cn-smic","SMIC","cn",1,"China's largest foundry; fabricates Ascend-class chips"],
-["cn-cxmt","CXMT","cn",1,"DRAM and early HBM memory"],
-["cn-naura","NAURA / AMEC","cn",1,"Domestic fab equipment makers"],
-["cn-alibaba","Alibaba Cloud","cn",1,"Cloud and Qwen models; Dubai region"],
-["cn-bytedance","ByteDance / Volcano Engine","cn",1,"Cloud, Doubao models"],
-["cn-tencent","Tencent Cloud","cn",1,"Cloud and Hunyuan models"],
-["cn-baidu","Baidu","cn",1,"AI Cloud, ERNIE, Apollo Go autonomous driving"],
-["cn-bigfund","National IC Fund","cn",1,"State semiconductor investment fund"],
-["cn-cac","CAC","cn",1,"Regulator: generative-AI filing and rules"],
-["cn-ndrc","State Council / NDRC","cn",1,"AI Plus policy and targets"],
-["cn-tsinghua","Tsinghua / BAAI","cn",1,"University and national AI research institute"],
-["cn-grid","State Grid","cn",1,"Grid operator; AI+energy pilots"],
-["cn-deepseek","DeepSeek","cn",2,"Open-weight model developer"],
-["cn-moonshot","Moonshot (Kimi)","cn",2,"Model developer"],
-["cn-zhipu","Zhipu (GLM)","cn",2,"Model developer; Tsinghua spinout"],
-["cn-minimax","MiniMax","cn",2,"Model developer"],
-["cn-sensetime","SenseTime","cn",2,"Vision AI; Abu Dhabi R&D presence announced 2019"],
-["cn-weride","WeRide / Pony.ai","cn",2,"Autonomous driving; Dubai operations/testing"],
-["ae-g42","G42","ae",2,"Abu Dhabi AI holding company"],
-["ae-core42","Core42","ae",1,"Sovereign cloud and AI infrastructure"],
-["ae-khazna","Khazna","ae",1,"Data-centre operator; builds Stargate UAE"],
-["ae-inception","Inception42 / Jais","ae",2,"Arabic large language models with MBZUAI"],
-["ae-presight","Presight","ae",2,"Applied AI and analytics"],
-["ae-space42","Space42","ae",2,"Geospatial and satellite AI"],
-["ae-aiq","AIQ","ae",2,"Energy AI joint venture (Presight–ADNOC)"],
-["ae-mbzuai","MBZUAI","ae",1,"Graduate AI university"],
-["ae-tii","TII / Falcon","ae",2,"Research institute; Falcon open models"],
-["ae-mgx","MGX","ae",1,"Sovereign AI investor (Mubadala + G42)"],
-["ae-mubadala","Mubadala","ae",1,"Sovereign investor"],
-["ae-eand","e&","ae",1,"Telecom, sovereign cloud and data centres"],
-["ae-du","du","ae",1,"Telecom and data centres"],
-["ae-adnoc","ADNOC / Masdar","ae",1,"Energy; AI adopter and renewable supply"],
-["ae-cbuae","Central Bank (CBUAE)","ae",1,"Regulates onshore insurers and payment infrastructure"],
-["ae-aiauth","AI & Data Authority","ae",1,"Federal AI and data authority (2026)"],
-["us-nvidia","NVIDIA","us",1,"GPU systems and CUDA"],
-["us-amd","AMD","us",1,"Instinct GPUs and EPYC CPUs"],
-["us-broadcom","Broadcom","us",1,"Custom accelerators and networking"],
-["us-tsmc","TSMC (Arizona)","us",1,"Leading-edge foundry, Phoenix"],
-["us-hbm","SK hynix / Samsung / Micron","us",1,"HBM memory suppliers"],
-["us-asml","ASML + equipment","us",1,"EUV lithography and fab equipment"],
-["us-aws","Amazon AWS","us",1,"Cloud; UAE region me-central-1"],
-["us-microsoft","Microsoft / Azure","us",1,"Cloud; UAE North and UAE Central regions"],
-["us-google","Google Cloud / DeepMind","us",1,"Cloud, TPU, Gemini; no UAE cloud region"],
-["us-oracle","Oracle OCI","us",1,"Cloud; UAE regions; Stargate partner"],
-["us-coreweave","CoreWeave","us",1,"GPU cloud"],
-["us-energy","Constellation / Talen / Vistra","us",1,"Nuclear power for data centres"],
-["us-bis","Commerce BIS","us",1,"Export controls on advanced chips"],
-["us-capital","Blackstone / Apollo / Blue Owl","us",1,"Private capital financing AI infrastructure"],
-["us-openai","OpenAI","us",2,"GPT models and ChatGPT"],
-["us-anthropic","Anthropic","us",2,"Claude models"],
-["us-meta","Meta AI","us",2,"Llama/Muse models, Scale AI stake"],
-["us-xai","xAI","us",2,"Grok models, Colossus compute"],
-["us-cerebras","Cerebras","us",2,"Wafer-scale compute; Jais/K2 partner"],
-["us-scale","Scale AI","us",2,"Data labelling and evaluation"],
-["us-palantir","Palantir","us",2,"AIP platform, defence and enterprise"]
-];
-// [source, verb, target, date, status, confidence, sourceUrl, detail]
-const S={ms:"https://blogs.microsoft.com/blog/2024/04/15/microsoft-and-g42-partner-to-accelerate-ai-innovation-in-uae-and-beyond/",
-stargate:"https://openai.com/index/introducing-stargate-uae/",mgx:"https://www.uaeaicenter.com/blog/mgx-uae-ai-investment",
-g42:"https://aiwiki.ai/wiki/g42",g42b:"https://www.arageek.com/en/company/g42",
-models:"https://www.mediaoffice.abudhabi/en/abu-dhabi-emerging-global-ai-hub/developing-open-source-ai-models-in-abu-dhabi-through-advanced-research-and-international-partnerships/",
-cloud:"https://webmaster.ae/blog/uae-cloud-hosting-data-centres",du:"https://www.du.ae/about/media-centre/newsdetail/du-wraps-gitex-global-2026-with-new-data-centres",
-energy:"https://aimagazine.com/news/the-rise-of-renewable-ai-data-centres-adnoc-microsoft",
-sensetime:"https://www.sensetime.com/en/news/3911",alibaba:"https://hq-haiwhen.vercel.app/en/market-intel/AE-01",
-robotaxi:"https://techfinder.ae/blog/dubais-robotaxis-went-commercial-in-2026-heres-the-real-timeline",
-unknown5:"https://uecn.org/investment-and-innovation-ecosystems-a-new-era-of-china-uae-ai-cooperation/",
-cnchip:"https://www.icmintelligence.com/p/chinas-semiconductor-landscape-2026",
-cncloud:"https://www.scmp.com/tech/big-tech/article/3325034/alibaba-holds-wide-lead-over-rivals-bytedance-huawei-tencent-chinas-ai-cloud-market",
-cnlabs:"https://vivarium.sh/wiki/wiki/Chinese_AI_labs.html",cncac:"https://asiaai.fyi/guides/china-ai-policy-and-regulation/",
-cnfund:"https://www.apick.net/articles/how-china-funds-ai-not-venture-capital/",
-cnenergy:"https://thetechbag.com/blog/china-93-ai-energy-pilots-huawei-31-deepseek-none",
-tsmc:"https://asia.nikkei.com/business/tech/semiconductors/tsmc-to-accelerate-us-expansion-at-265bn-site-with-trump-s-backing",
-hbm:"https://www.kovaragrid.com/research/hbm-supply-sk-hynix-samsung-micron",
-equip:"https://www.thecodew.com/2026/11/evergreen-key-players-semiconductor-supply-chain.html",
-chips:"https://fourweekmba.com/ai-openais-chip-deals-compared-26gw-and-who-pays-whom/",
-azure:"https://l0g.fr/en/analysis/ai-circular-funding-customer-demand/",
-oracle:"https://www.outliertechnology.co.uk/ai-market-watch/deals/openai",
-anthropic:"https://www.nextfin.ai/en/news/amazon-google-investors-anthropic-965-billion-bet-cef5ee63a8",
-meta:"https://aidigested.com/companies/meta-ai",bis:"https://www.federalregister.gov/documents/full_text/html/2026/01/15/2026-00789.html",
-nuclear:"https://enorb.com/articles/nuclear-ppas-data-centres/",
-capital:"https://beinsure.com/news/blackstone-apollo-and-blue-owl-expand-private-credit-financing-for-ai/",
-coreweave:"https://sepahsalar.org/research/neoclouds/",cbuae:"https://www.kayrouzandassociates.com/insights/uae-health-insurance-employer-obligations-claims-disputes",
-aiauth:"https://theuaedaily.com/2026/12/04/who-regulates-ai-in-the-uae/",
-sovereign:"https://datacentremagazine.com/news/inside-e-uae-and-core42s-sovereign-ai-cloud-strategy"};
-const EDGES=[
-["cn-smic","fabricates accelerators for","cn-huawei","2026","operating (reported)","medium",S.cnchip,"Ascend-class production"],
-["cn-smic","fabricates for","cn-alibaba","2025-12","reported","medium",S.cnchip,"Also Cambricon, Biren, Moore Threads, MetaX, Kunlunxin (not all shown)"],
-["cn-cxmt","supplies DRAM/HBM to","cn-huawei","2026","reported","medium",S.cnchip,"Memory is a bottleneck for accelerator output"],
-["cn-naura","supplies fab equipment to","cn-smic","2026","operating (sector level)","medium",S.equip,"Contract detail unverified"],
-["cn-deepseek","serves models on Ascend hardware from","cn-huawei","2026","reported","medium",S.cnchip,""],
-["cn-cac","registers and regulates public generative-AI services of","cn-deepseek","2023–2026","operating","medium",S.cncac,"1,245 services filed by 31 Oct 2026 (reported); applies to all public labs"],
-["cn-ndrc","sets AI Plus adoption targets affecting","cn-bytedance","2025-08-21","operating (policy)","medium",S.cncac,">70% terminal/agent adoption by 2027, >90% by 2030 (targets)"],
-["cn-bigfund","invests in","cn-smic","2014–2026","operating","medium",S.cnfund,"Phase III registered capital RMB344bn (May 2024)"],
-["cn-tsinghua","spun out","cn-zhipu","2019","operating","medium",S.cnlabs,""],
-["cn-huawei","is technology provider on AI+energy pilots with","cn-grid","2026-11-24","contracted/announced","medium",S.cnenergy,"31 of 93 NEA pilots"],
-["cn-alibaba","operates Dubai cloud region serving","ae-du","2016; 2025-10-14","operating / announced","medium",S.alibaba,"Second Dubai data centre announced Oct 2025; some items are MoUs"],
-["cn-sensetime","announced EMEA R&D headquarters in Abu Dhabi, supported by ADIO, linked to","ae-aiauth","2019-07-23","announced","low",S.sensetime,"Current scale unverified"],
-["cn-baidu","operates Apollo Go robotaxis in Dubai, affecting","ae-du","2025–2026","operating (reported)","medium",S.robotaxi,"Fleet size reports conflict"],
-["cn-weride","operates paid driverless robotaxis in Dubai, affecting","ae-du","2026-03-31","operating (reported)","medium",S.robotaxi,"With Tawasul and Uber"],
-["cn-huawei","signed cybersecurity MoU with","ae-du","2026-12","announced (MoU)","medium",S.du,""],
-["ae-g42","divested China investments and phased out equipment from","cn-huawei","2023-12–2024-02","ended/divested (reported)","medium",S.g42b,"Under United States pressure"],
-["cn-alibaba","is claimed partner in a $5bn China–UAE programme with","ae-g42","2025","unverified","low",S.unknown5,"UNKNOWN: only low-authority secondary source; no primary confirmation. Not contracted."],
-["ae-mubadala","transferred Injazat and Khazna into, and took a stake in","ae-g42","2020-11-02","operating","medium",S.g42b,""],
-["ae-mubadala","co-founded MGX with G42; MGX node","ae-mgx","2024-03-11","operating","medium",S.g42b,""],
-["ae-g42","owns/controls","ae-core42","2026","operating","medium",S.g42,"Stakes vary; Presight and Space42 are listed"],
-["ae-g42","owns/controls","ae-khazna","2026","operating","medium",S.g42,""],
-["ae-g42","owns/controls","ae-inception","2026","operating","medium",S.g42,""],
-["ae-g42","owns/controls","ae-presight","2026","operating","medium",S.g42,""],
-["ae-g42","owns/controls","ae-space42","2026","operating","medium",S.g42,""],
-["ae-presight","joint-ventured with ADNOC to form","ae-aiq","—","operating","medium",S.g42,""],
-["ae-inception","co-developed Jais models with","ae-mbzuai","2023 / 2025 / 2026","operating","medium",S.models,"Jais, Jais 2, Jais 3 (reported)"],
-["ae-eand","launched Sovereign AI Compute platform with","ae-core42","2026-07","announced/operating (reported)","medium",S.sovereign,""],
-["us-microsoft","invested $1.5bn minority stake and took board seat in","ae-g42","2024-04-15","contracted/operating","high",S.ms,""],
-["ae-g42","runs AI workloads on Azure from","us-microsoft","2024","operating","high",S.ms,"Jais listed in Azure catalogue"],
-["us-openai","is building Stargate UAE (1GW cluster) with G42, Oracle, NVIDIA, Cisco and SoftBank, hosted by","ae-khazna","2025-05-22","announced","medium",S.stargate,"200MW expected live 2026; commissioning unverified Dec 2026"],
-["ae-mgx","is initial equity funder of United States Stargate with","us-openai","2025-01","contracted","medium",S.mgx,""],
-["ae-mgx","holds equity in","us-anthropic","2025–2026","reported","low",S.mgx,"Amounts undisclosed/conflicting; also OpenAI and xAI"],
-["us-aws","operates UAE cloud region (me-central-1) serving","ae-eand","2022-08","operating","medium",S.cloud,"Reported disruption in 2026 requires verification"],
-["us-microsoft","operates UAE North and UAE Central cloud regions serving","ae-du","2019-06","operating","medium",S.cloud,"du builds hyperscale data centre with Microsoft as main tenant (2025)"],
-["us-oracle","operates UAE cloud regions serving","ae-du","2020/2021","operating","medium",S.cloud,"du National Hypercloud on Oracle Alloy, Jul 2025"],
-["us-cerebras","is compute partner for Jais/K2 with","ae-inception","2023–2026","operating","medium",S.models,"Also MBZUAI and G42"],
-["ae-adnoc","signed frontier-model deployment deal with","us-openai","2026-11-02","announced","medium",S.g42b,"Reuters via secondary reporting"],
-["us-tsmc","manufactures chips for","us-nvidia","2024–2026","operating/expanding","medium",S.tsmc,"Phoenix fabs; also AMD, Broadcom, Qualcomm, Apple"],
-["us-hbm","supplies HBM memory to","us-nvidia","2024–2026","operating","medium",S.hbm,"Qualification-gated supply"],
-["us-asml","supplies fab equipment to","us-tsmc","2025–2026","operating","medium",S.equip,"Sole EUV lithography supplier"],
-["us-nvidia","committed investment and supply (letter of intent) to","us-openai","2025-09-22","announced (LOI)","medium",S.chips,"Up to $100bn / 10GW; final terms unverified"],
-["us-amd","supplies Instinct GPUs to","us-openai","2025-10-06","announced","medium",S.chips,"6GW from H2 2026, warrant up to 160M shares"],
-["us-broadcom","co-designs and supplies accelerators to","us-openai","2025-10-13","announced (term sheet)","medium",S.chips,"10GW, 2026–2029"],
-["us-microsoft","invested in","us-openai","2019–2025","operating","medium",S.azure,"$13bn committed; restructured Oct 2025"],
-["us-openai","committed to buy Azure capacity from","us-microsoft","2025-10-28","contracted (reported)","medium",S.azure,"$250bn incremental, no timetable disclosed"],
-["us-openai","committed to buy Stargate capacity from","us-oracle","2025-07","contracted (reported)","medium",S.oracle,"> $300bn over 5 years, up to 4.5GW from 2027"],
-["us-aws","invested in","us-anthropic","2023–2026","operating","medium",S.anthropic,"$8bn by 2024 plus further commitments in 2026"],
-["us-google","invested in","us-anthropic","2026-04","announced","medium",S.anthropic,"Up to $40bn reported"],
-["us-meta","invested in and hired leadership from","us-scale","2025-06","closed","medium",S.meta,"$14.3bn for 49% non-voting stake"],
-["us-nvidia","invested in and backstops capacity of","us-coreweave","2025–2026","contracted (reported)","medium",S.coreweave,""],
-["us-bis","regulates advanced-chip exports by","us-nvidia","2026-01-15","operating (in force)","high",S.bis,"H200 case-by-case licensing rule; also AMD"],
-["us-energy","signed nuclear power agreements supplying","us-microsoft","2024–2026","contracted","medium",S.nuclear,"Mostly not yet flowing; also Meta and Amazon"],
-["us-capital","finances data-centre development for","us-meta","2025-10","closed","medium",S.capital,"Blue Owl 80% Hyperion joint venture; sector-wide private credit"]
-];
-let CENTERS={},FONT=21,NODER=11,VBW=1500,VBH=920,MOBILE=false;
-const SHORT={"cn-bytedance":"ByteDance","cn-tsinghua":"Tsinghua/BAAI","cn-ndrc":"State Council","cn-naura":"NAURA/AMEC","cn-weride":"WeRide/Pony.ai","ae-inception":"Inception42","ae-adnoc":"ADNOC/Masdar","ae-cbuae":"Central Bank","ae-aiauth":"AI Authority","us-hbm":"HBM suppliers","us-asml":"ASML","us-microsoft":"Microsoft","us-google":"Google","us-oracle":"Oracle","us-energy":"Nuclear power","us-capital":"Private capital","us-bis":"Commerce BIS","us-tsmc":"TSMC Arizona"};
-const COLORS={cn:"#e07a5f",ae:"#7fb069",us:"#6a9cc6"};
-const byId={};NODES.forEach(n=>byId[n[0]]=n);
-const pos={};
-function layout(){
-  MOBILE=window.innerWidth<760;
-  if(MOBILE){VBW=640;VBH=1980;FONT=27;NODER=14;
-    CENTERS={cn:[320,335,292],ae:[320,990,292],us:[320,1645,292]};
-  }else{VBW=1500;VBH=920;FONT=21;NODER=11;
-    CENTERS={cn:[262,470,248],ae:[750,470,262],us:[1238,470,248]};
-  }
-  const svgEl=document.getElementById("map");
-  svgEl.setAttribute("viewBox",`0 0 ${VBW} ${VBH}`);
-  ["cn","ae","us"].forEach(c=>{
-    const [cx,cy,R]=CENTERS[c];
-    const circ=document.getElementById("circ-"+c);
-    circ.setAttribute("cx",cx);circ.setAttribute("cy",cy);circ.setAttribute("r",R);
-    const t=document.getElementById("title-"+c);
-    t.setAttribute("x",cx);t.setAttribute("y",cy-R+ (MOBILE?44:40));
-    t.setAttribute("font-size",MOBILE?30:24);
-    const list=NODES.filter(n=>n[2]===c).sort((a,b)=>a[3]-b[3]);
-    list.forEach((n,i)=>{
-      const tt=i/Math.max(list.length-1,1);
-      const r=R*(0.16+0.72*Math.sqrt(tt));
-      const a=i*2.399963 + (c==="ae"?0.7:c==="us"?1.4:0);
-      pos[n[0]]=[cx+r*Math.cos(a), cy+18+r*Math.sin(a)*0.88];
-    });
-  });
-}
-const svg=document.getElementById("map"),gN=document.getElementById("nodes"),gE=document.getElementById("edges"),
-panel=document.getElementById("panel"),vp=document.getElementById("viewport");
-let step=2,selected=null;
-document.getElementById("counts").textContent=NODES.length+" players · "+EDGES.length+" documented relationships";
-function visible(n){return n[3]<=Math.min(step,2)}
-function render(){
-  gN.innerHTML="";gE.innerHTML="";
-  const rel=selected?EDGES.filter(e=>e[0]===selected||e[2]===selected):[];
-  const active=new Set(); if(selected){active.add(selected);rel.forEach(e=>{active.add(e[0]);active.add(e[2])})}
-  rel.forEach(e=>{
-    const [x1,y1]=pos[e[0]],[x2,y2]=pos[e[2]];
-    const mx=(x1+x2)/2,my=(y1+y2)/2-28;
-    const p=document.createElementNS("http://www.w3.org/2000/svg","path");
-    p.setAttribute("d",`M${x1},${y1} Q${mx},${my} ${x2},${y2}`);
-    p.setAttribute("class","edge"+(e[4]==="unverified"?" unknown":""));
-    p.setAttribute("stroke",e[4]==="unverified"?"#d9534f":"#c9a86a");
-    p.setAttribute("stroke-width",MOBILE?3.5:2.5);
-    p.setAttribute("marker-end",e[4]==="unverified"?"url(#arrU)":"url(#arr)");
-    gE.appendChild(p);
-  });
-  NODES.forEach(n=>{
-    if(!visible(n))return;
-    const [x,y]=pos[n[0]];
-    const g=document.createElementNS("http://www.w3.org/2000/svg","g");
-    g.setAttribute("class","node"+(selected&&!active.has(n[0])?" dim":""));
-    g.dataset.id=n[0];
-    const hit=document.createElementNS("http://www.w3.org/2000/svg","circle");
-    hit.setAttribute("cx",x);hit.setAttribute("cy",y);hit.setAttribute("r",MOBILE?42:30);
-    hit.setAttribute("fill","transparent");
-    const c=document.createElementNS("http://www.w3.org/2000/svg","circle");
-    c.setAttribute("cx",x);c.setAttribute("cy",y);c.setAttribute("r",n[0]===selected?NODER+4:NODER);
-    c.setAttribute("fill",COLORS[n[2]]);c.setAttribute("stroke",n[0]===selected?"#fff":"#0d1512");c.setAttribute("stroke-width",2.5);
-    c.setAttribute("pointer-events","none");
-    const t=document.createElementNS("http://www.w3.org/2000/svg","text");
-    const left=MOBILE?(x>VBW*0.62?true:x<VBW*0.38?false:x<CENTERS[n[2]][0]):x<CENTERS[n[2]][0];
-    t.setAttribute("x",x+(left?-(NODER+7):(NODER+7)));t.setAttribute("y",y+FONT*0.36);
-    t.setAttribute("font-size",FONT);
-    t.setAttribute("text-anchor",left?"end":"start");t.textContent=SHORT[n[0]]||n[1];
-    g.appendChild(hit);g.appendChild(c);g.appendChild(t);
-    gN.appendChild(g);
-  });
-}
-function preview(id){const keep=selected;selected=id;render();selected=keep}
-function select(id){
-  selected=(selected===id?null:id);render();
-  if(!selected)return;
-  const n=byId[id],rel=EDGES.filter(e=>e[0]===id||e[2]===id);
-  const country={cn:"China",ae:"United Arab Emirates",us:"United States"}[n[2]];
-  panel.innerHTML=`<h2>${n[1]}</h2><span class="tag">${country}</span><span class="tag">${n[3]===1?"Infrastructure":"AI capabilities"}</span>
-  <p class="note">${n[4]}</p><p class="meta">${rel.length} documented relationship(s) in this dataset.</p>`+
-  rel.map(e=>`<div class="rel"><b>${byId[e[0]][1]}</b> ${e[1]} <b>${byId[e[2]][1]}</b>
-  ${e[7]?`<br>${e[7]}`:""}<br><span class="meta">Date: ${e[3]} · Status: ${e[4]} · Confidence: ${e[5]} ·
-  <a href="${e[6]}" target="_blank" rel="noopener">source</a></span></div>`).join("");
-  if(window.innerWidth<980)setTimeout(()=>panel.scrollIntoView({behavior:"smooth",block:"start"}),60);
-}
-document.querySelectorAll("#controls button[data-step]").forEach(b=>b.addEventListener("click",()=>{
-  step=+b.dataset.step;
-  document.querySelectorAll("#controls button[data-step]").forEach(x=>x.classList.toggle("active",x===b));
-  if(step===3)document.querySelector("section").scrollIntoView({behavior:"smooth"});
-  render();
-}));
-// Tap to select (reliable on touch); drag pans horizontally, vertical swipe scrolls page
-let scale=1,tx=0,ty=0,down=null;
-function apply(){vp.setAttribute("transform",`translate(${tx},${ty}) scale(${scale})`)}
-svg.addEventListener("wheel",e=>{if(!e.ctrlKey)return;e.preventDefault();scale=Math.min(3,Math.max(.55,scale*(e.deltaY<0?1.1:.9)));apply()},{passive:false});
-svg.addEventListener("pointerdown",e=>{down=[e.clientX,e.clientY,tx,ty,e.target.closest(".node")?.dataset.id||null]});
-window.addEventListener("pointermove",e=>{if(!down)return;const dx=e.clientX-down[0],dy=e.clientY-down[1];
-  if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){const r=svg.getBoundingClientRect();
-  tx=down[2]+dx*VBW/r.width;apply()}});
-window.addEventListener("pointerup",e=>{if(!down)return;const moved=Math.hypot(e.clientX-down[0],e.clientY-down[1]);
-  const id=down[4];down=null;
-  if(moved<10){if(id)select(id);else{selected=null;render()}}});
-document.getElementById("reset").addEventListener("click",()=>{scale=1;tx=0;ty=0;selected=null;apply();render()});
-let rz;window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{layout();render()},180)});
-layout();render();
+{id:"patient",l:0,n:"Patient / member",s:"The person",r:"Citizen, resident or visitor seeking care; holds Emirates ID and, for residents, mandatory health insurance.",roles:["patient","doctor","claims","tpa"]},
+{id:"screen",l:0,n:"Member screen",s:"Apps & portals",r:"Insurance and provider apps and portals where eligibility, approvals and claims status are seen first.",roles:["patient","claims","tpa","tech"]},
+{id:"skmca",l:1,n:"SKMCA — Ajman",s:"Sheikh Khalifa Medical City",r:"Ajman's key government healthcare provider: General, Women & Children and Masfoot hospitals plus Rashid Centre for Diabetes and Research; governed by The Medical Office, a PureHealth subsidiary, operated with SEHA.",roles:["doctor","patient","claims"]},
+{id:"ehs",l:1,n:"Emirates Health Services",s:"Federal provider, north",r:"Federal operator of government hospitals and clinics in the northern emirates, including Ajman facilities and residency medical-fitness centres.",roles:["doctor","patient","regulator"]},
+{id:"pharmacy",l:1,n:"Pharmacy",s:"Dispensing point",r:"Community and hospital pharmacies dispensing EDE-registered medicines against prescriptions and approvals.",roles:["patient","doctor","claims"]},
+{id:"private-providers",l:1,n:"Private hospital groups",s:"Burjeel · NMC · Mediclinic · Aster · Thumbay",r:"Private providers delivering a large share of insured care across the emirates.",roles:["doctor","patient","claims"]},
+{id:"seha",l:1,n:"SEHA",s:"Abu Dhabi public operator",r:"Abu Dhabi Health Services Company; operates public hospitals and clinics and, with PureHealth, SKMCA in Ajman.",roles:["doctor","patient"]},
+{id:"precert",l:2,n:"Precertification / pre-approval",s:"The decision point",r:"Medical-necessity, eligibility and coverage review before service — outpatient and inpatient. AI can prepare and flag; a named human owns the decision.",roles:["claims","doctor","tpa"]},
+{id:"claims",l:2,n:"Claims adjudication",s:"Review & payment decision",r:"Checking coding, pricing, documentation and policy terms, then approving, querying or rejecting each claim.",roles:["claims","tpa","doctor"]},
+{id:"daman",l:2,n:"Daman",s:"National Health Insurance Co.",r:"Abu Dhabi's national insurer within PureHealth; administers Thiqa for Abu Dhabi nationals.",roles:["claims","tpa","patient"]},
+{id:"payers",l:2,n:"Health insurers",s:"Orient · Sukoon · ADNIC · GIG Gulf · Cigna …",r:"Licensed insurers carrying health risk; 45 insurers on the DHA-permitted list (Nov 2026), 20 able to sell the Essential Benefits Plan.",roles:["claims","tpa","patient"]},
+{id:"tpas",l:2,n:"TPAs",s:"Nextcare · NAS · Neuron · Mednet · GlobeMed",r:"Third-party administrators running networks, precertification and claims for insurers without carrying insurance risk.",roles:["tpa","claims","doctor"]},
+{id:"employer",l:2,n:"Employer / sponsor",s:"Premium payer",r:"Employers fund mandatory health insurance for private-sector employees and domestic workers across all seven emirates since 1 January 2025.",roles:["patient","claims"]},
+{id:"uaepass",l:3,n:"UAE Pass",s:"National digital identity",r:"Single digital identity for citizens and residents: sign-in, digital signature and document vault across government and private services.",roles:["patient","tech","regulator"]},
+{id:"riayati",l:3,n:"Riayati",s:"National unified record",r:"MOHAP's National Unified Medical Record and e-claims post office for the northern emirates, linked to Malaffi and NABIDH.",roles:["doctor","claims","tech"]},
+{id:"malaffi",l:3,n:"Malaffi",s:"Abu Dhabi health exchange",r:"Department of Health Abu Dhabi health-information exchange connecting public and private providers.",roles:["doctor","claims","tech"]},
+{id:"nabidh",l:3,n:"NABIDH",s:"Dubai health exchange",r:"Dubai Health Authority health-information exchange; connection is a licensing condition in Dubai.",roles:["doctor","claims","tech"]},
+{id:"shafafiya",l:3,n:"Shafafiya",s:"Abu Dhabi e-claims",r:"DoH e-claims and transactions framework: claim submission, prior requests, authorisations, remittance.",roles:["claims","tpa","doctor","tech"]},
+{id:"eclaimlink",l:3,n:"eClaimLink / DHPO",s:"Dubai e-claims",r:"Dubai's e-claims standard and post office moving claims, prior authorisations and remittance between providers and payers.",roles:["claims","tpa","doctor","tech"]},
+{id:"aani",l:3,n:"Aani",s:"Instant payments",r:"National instant account-to-account payment platform operated by Al Etihad Payments since October 2023.",roles:["patient","tech","regulator"]},
+{id:"jaywan",l:3,n:"Jaywan",s:"Domestic card scheme",r:"The UAE's domestic card scheme, operated by Al Etihad Payments; bank issuance began July 2026.",roles:["patient","tech","regulator"]},
+{id:"mohap",l:4,n:"MOHAP",s:"Ministry of Health & Prevention",r:"Federal health ministry; licenses facilities and professionals in the northern emirates including Ajman, and runs Riayati.",roles:["regulator","doctor"]},
+{id:"dha",l:4,n:"DHA",s:"Dubai Health Authority",r:"Regulates Dubai healthcare and health insurance; mandates NABIDH and eClaimLink.",roles:["regulator","doctor","claims"]},
+{id:"doh",l:4,n:"DoH Abu Dhabi",s:"Department of Health",r:"Regulates Abu Dhabi, Al Ain and Al Dhafra; mandates Malaffi and Shafafiya.",roles:["regulator","doctor","claims"]},
+{id:"cbuae",l:4,n:"Central Bank (CBUAE)",s:"Insurance & payments regulator",r:"Regulates and supervises the UAE insurance sector since the Insurance Authority merger (2020–21) and oversees national payment infrastructure.",roles:["regulator","claims","tpa"]},
+{id:"ede",l:4,n:"Emirates Drug Establishment",s:"Medicines regulator",r:"Federal authority for medical-product marketing authorisation, import permits, pricing and pharmacovigilance; assumed 44 services from MOHAP on 29 December 2025.",roles:["regulator","doctor"]},
+{id:"icp",l:4,n:"ICP",s:"Identity & residency",r:"Federal Authority for Identity, Citizenship, Customs and Port Security: Emirates ID and residency, on which insurance eligibility rests.",roles:["regulator","patient"]},
+{id:"purehealth",l:5,n:"PureHealth",s:"Health holding group",r:"Healthcare group owning SEHA, Daman and The Medical Office; the less-visible arm behind SKMCA and Abu Dhabi public care.",roles:["doctor","claims","investor"]},
+{id:"g42",l:5,n:"G42 / Core42",s:"AI holding & sovereign cloud",r:"Abu Dhabi AI holding company and its sovereign-cloud arm; Microsoft holds a US$1.5bn minority stake (2024).",roles:["tech","investor"]},
+{id:"mgx",l:5,n:"MGX",s:"Sovereign AI investor",r:"AI investment company founded by Mubadala and G42 (March 2024); equity funder in global AI infrastructure.",roles:["investor","tech"]},
+{id:"mubadala",l:5,n:"Mubadala",s:"Sovereign investor",r:"Abu Dhabi sovereign investor; transferred Injazat and Khazna into G42 and co-founded MGX.",roles:["investor"]},
+{id:"m42",l:5,n:"M42",s:"Health + AI",r:"Health company combining Mubadala Health and G42 Healthcare (2023), including Cleveland Clinic Abu Dhabi.",roles:["doctor","tech","investor"]},
+{id:"khazna",l:5,n:"Khazna",s:"Data centres",r:"G42 data-centre operator building Stargate UAE in Abu Dhabi.",roles:["tech","investor"]},
+{id:"cabinet",l:6,n:"UAE Cabinet",s:"Federal government",r:"Council of Ministers: federal policy, laws and budget, including health, insurance and digital-government mandates.",roles:["regulator","investor"]},
+{id:"mof",l:6,n:"Ministry of Finance",s:"Federal fees & budget",r:"First federal entity to accept Aani and Jaywan for federal fees and fines (August 2026).",roles:["regulator","tech"]},
+{id:"us-cloud",l:7,n:"US cloud & models",s:"Microsoft Azure · AWS · Oracle · OpenAI",r:"American hyperscalers and model labs operating UAE regions and partnerships, including Stargate UAE (announced; live status unverified Dec 2026).",roles:["tech","investor"]},
+{id:"us-chips",l:7,n:"US chips",s:"NVIDIA · AMD · Broadcom · Cerebras",r:"American accelerator designers whose hardware the UAE AI build-out depends on, under US export-control licensing.",roles:["tech"]},
+{id:"cn-cloud",l:7,n:"China cloud & models",s:"Alibaba Cloud · Huawei · DeepSeek · Qwen",r:"Chinese cloud and open-model layer in the UAE, thinner than the US layer: Alibaba Cloud Dubai region, Huawei telecom partnerships.",roles:["tech"]},
+{id:"cn-unknown",l:7,n:"Claimed China–UAE AI partnership",s:"US$5bn — unverified",r:"A claimed 2025 US$5bn China–UAE AI partnership found only in low-authority secondary sources. Drawn as unknown, not as fact.",roles:["investor","tech"]}];
+const S={skmca:"https://www.skmca.ae/about-us/",skmcaCeo:"https://www.skmca.ae/ceo-greetings/",ehs:"https://www.ehs.gov.ae/EN/home",uaepass:"https://dgov.tdra.gov.ae/services/uae-pass",cbuaeIns:"https://centralbank.ae/en/our-operations/supervision/insurance-guidelines",ede:"https://www.kayrouzandassociates.com/insights/pharmaceutical-licensing-drug-registration-uae",health:"https://www.xamun.ai/blog/nabidh-malaffi-riayati-which-applies",payers:"https://medicalinsurance.ae/dha/",pure:"https://outlookmiddleeast.com/top-lists/healthcare-companies-abu-dhabi/",msG42:"https://blogs.microsoft.com/blog/2024/04/15/microsoft-and-g42-partner-to-accelerate-ai-innovation-in-uae-and-beyond/",g42:"https://www.arageek.com/en/company/g42",mgx:"https://www.uaeaicenter.com/blog/mgx-uae-ai-investment",stargate:"https://openai.com/index/introducing-stargate-uae/",cabinet:"https://uaecabinet.ae/en/ministries-and-federal-authorities",payments:"https://paymentexpert.com/2026/10/21/uae-fintech-hub-open-finance-2026/",unknown:"https://uecn.org/investment-and-innovation-ecosystems-a-new-era-of-china-uae-ai-cooperation/",alibaba:"https://hq-haiwhen.vercel.app/en/market-intel/AE-01",bis:"https://www.federalregister.gov/documents/full_text/html/2026/01/15/2026-00789.html"};
+const E=[
+["patient","uses","screen","2026","operating","high",S.uaepass],
+["patient","authenticates with","uaepass","2018–2026","operating","high",S.uaepass],
+["patient","receives care at","skmca","2026","operating","high",S.skmca],
+["patient","receives care at","ehs","2026","operating","high",S.ehs],
+["patient","receives medicines from","pharmacy","2026","operating","medium",S.ede],
+["employer","funds mandatory cover for","patient","1 Jan 2025","operating","medium",S.payers],
+["skmca","is governed by The Medical Office (PureHealth), operated with SEHA, under","purehealth","2026","operating","high",S.skmcaCeo],
+["seha","operates with PureHealth","skmca","2026","operating","high",S.skmcaCeo],
+["purehealth","owns","seha","2026","operating","medium",S.pure],
+["purehealth","owns","daman","2026","operating","medium",S.pure],
+["ehs","operates federal facilities under","mohap","2026","operating","medium",S.ehs],
+["mohap","licenses facilities & professionals in Ajman / northern emirates, incl.","skmca","2026","operating","medium",S.health],
+["mohap","runs","riayati","2026","operating","medium",S.health],
+["dha","mandates","nabidh","2021–2026","operating","medium",S.health],
+["dha","mandates","eclaimlink","2021–2026","operating","medium",S.health],
+["doh","mandates","malaffi","2026","operating","medium",S.health],
+["doh","mandates","shafafiya","2026","operating","medium",S.health],
+["riayati","is linked to","malaffi","2023–2026","operating (reported)","medium",S.health],
+["riayati","is linked to","nabidh","2023–2026","operating (reported)","medium",S.health],
+["skmca","submits claims & prior requests via","riayati","2026","operating","medium",S.health],
+["private-providers","submit Dubai claims via","eclaimlink","2026","operating","medium",S.health],
+["seha","submits Abu Dhabi claims via","shafafiya","2026","operating","medium",S.health],
+["precert","is reviewed by","tpas","2026","operating","medium",S.payers],
+["claims","are adjudicated by","tpas","2026","operating","medium",S.payers],
+["payers","delegate claims & networks to","tpas","2026","operating (pairings vary by plan)","medium",S.payers],
+["daman","administers Thiqa for","doh","2026","operating","medium",S.pure],
+["cbuae","regulates & supervises insurers incl.","daman","2020–2026","operating","high",S.cbuaeIns],
+["cbuae","regulates & supervises insurers incl.","payers","2020–2026","operating","high",S.cbuaeIns],
+["ede","authorises medicines dispensed by","pharmacy","29 Dec 2025","operating","medium",S.ede],
+["icp","issues Emirates ID & residency for","patient","2026","operating","medium",S.uaepass],
+["aani","is operated by Al Etihad Payments under","cbuae","Oct 2023","operating","medium",S.payments],
+["jaywan","is operated by Al Etihad Payments under","cbuae","Jul 2026","operating","medium",S.payments],
+["patient","pays co-payments via","aani","2026","operating","medium",S.payments],
+["patient","pays co-payments via","jaywan","2026","operating","medium",S.payments],
+["mof","accepts federal fees via","aani","Aug 2026","operating","medium",S.payments],
+["mof","accepts federal fees via","jaywan","Aug 2026","operating","medium",S.payments],
+["cabinet","sets federal policy over","mohap","2026","operating","high",S.cabinet],
+["cabinet","sets federal policy over","cbuae","2026","operating","high",S.cabinet],
+["mubadala","transferred Injazat & Khazna into, took stake in","g42","2 Nov 2020","operating","medium",S.g42],
+["mubadala","co-founded with G42","mgx","11 Mar 2024","operating","medium",S.g42],
+["g42","owns / controls","khazna","2026","operating","medium",S.g42],
+["m42","combines Mubadala Health + G42 Healthcare, linked to","g42","Apr 2023","operating","medium",S.pure],
+["us-cloud","Microsoft invested US$1.5bn minority stake in","g42","Apr 2024","operating","high",S.msG42],
+["g42","runs AI workloads on","us-cloud","2024","operating","high",S.msG42],
+["khazna","builds Stargate UAE with","us-cloud","22 May 2025","announced — live status unverified","medium",S.stargate],
+["mgx","is an initial equity funder of US Stargate with","us-cloud","Jan 2025","contracted","medium",S.mgx],
+["us-chips","supply accelerators to","khazna","2025–2026","announced / contracted","medium",S.stargate],
+["us-chips","exports are licensed under US export controls (BIS) for","g42","15 Jan 2026","operating (regulation)","high",S.bis],
+["cn-cloud","operates Dubai cloud region serving","screen","2016–2026","operating","low",S.alibaba],
+["g42","divested China investments / phased out Huawei equipment from","cn-cloud","Dec 2023–Feb 2024","ended / divested (reported)","medium",S.g42],
+["cn-unknown","is claimed to target AI & infrastructure with","g42","2025","unknown — unverified","low",S.unknown]];
+const ROLES=[["patient","Patient / member"],["doctor","Doctor / provider"],["claims","Claims / precertification officer"],["tpa","TPA / payer operations"],["regulator","Regulator / government"],["tech","Health-tech / AI"],["investor","Investor / leadership"]];
+const byId={};NODES.forEach(n=>byId[n.id]=n);
+const journey=document.getElementById('journey');
+LAYERS.forEach((L,i)=>{
+ const li=document.createElement('li');li.className='layer';
+ li.innerHTML=`<div class="layer-head"><div class="num">${i}</div><h2>${L.t}</h2></div><p class="desc">${L.d}</p><div class="nodes"></div>`;
+ const box=li.querySelector('.nodes');
+ NODES.filter(n=>n.l===i).forEach(n=>{
+  const b=document.createElement('button');b.className='node';b.id='node-'+n.id;b.dataset.roles=n.roles.join(' ');
+  b.innerHTML=`${n.n}<small>${n.s}</small>`;b.onclick=()=>select(n.id);box.appendChild(b);});
+ journey.appendChild(li);});
+const rolesBox=document.getElementById('roles');
+ROLES.forEach(([id,label])=>{
+ const b=document.createElement('button');b.className='chip';b.textContent=label;b.setAttribute('aria-pressed','false');
+ b.onclick=()=>{const on=b.getAttribute('aria-pressed')==='true';
+  document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));
+  document.body.classList.remove('rolefilter');
+  document.querySelectorAll('.node').forEach(n=>n.classList.remove('inrole'));
+  if(!on){b.setAttribute('aria-pressed','true');document.body.classList.add('rolefilter');
+   document.querySelectorAll('.node').forEach(n=>{if(n.dataset.roles.split(' ').includes(id))n.classList.add('inrole')});}};
+ rolesBox.appendChild(b);});
+function select(id){const n=byId[id];
+ document.body.classList.add('tracing');
+ document.querySelectorAll('.node').forEach(el=>el.classList.remove('selected','connected'));
+ document.getElementById('node-'+id).classList.add('selected');
+ const rels=E.filter(e=>e[0]===id||e[2]===id);
+ rels.forEach(e=>{const other=e[0]===id?e[2]:e[0];const el=document.getElementById('node-'+other);if(el)el.classList.add('connected')});
+ document.getElementById('p-meta').textContent=`Layer ${n.l} · ${LAYERS[n.l].t}`;
+ document.getElementById('p-name').textContent=n.n;
+ document.getElementById('p-role').textContent=n.r;
+ document.getElementById('p-rels').innerHTML=rels.length?rels.map(e=>{
+  const out=e[0]===id;const other=byId[out?e[2]:e[0]];const unknown=e[4].includes('unknown');
+  return `<div class="rel">${out?`<strong>${n.n}</strong> <span class="verb">${e[1]}</span> <strong>${other.n}</strong>`:`<strong>${other.n}</strong> <span class="verb">${e[1]}</span> <strong>${n.n}</strong>`}<div class="facts"><span class="badge${unknown?' unknown':''}">${e[4]}</span>${e[3]} · confidence ${e[5]} · <a href="${e[6]}" target="_blank" rel="noopener">source</a></div></div>`;}).join('')
+  :'<div class="rel">No documented relationships yet in this dataset.</div>';
+ const p=document.getElementById('panel');p.classList.add('open');p.scrollIntoView({behavior:'smooth',block:'nearest'});}
+document.getElementById('close').onclick=()=>{document.getElementById('panel').classList.remove('open');document.body.classList.remove('tracing');document.querySelectorAll('.node').forEach(el=>el.classList.remove('selected','connected'));};
 </script></body></html>
