@@ -4,27 +4,27 @@
 <style>
 :root{--bg:#0d1512;--panel:#14201a;--line:#2a3d33;--text:#eef3ef;--muted:#a9bcb0;--gold:#c9a86a;--cn:#e07a5f;--ae:#7fb069;--us:#6a9cc6}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
-header{padding:28px 32px 10px}h1{margin:0;font-size:30px;letter-spacing:.2px}.sub{color:var(--muted);max-width:980px;line-height:1.55;margin-top:8px}
+header{padding:28px 32px 10px}h1{margin:0;font-size:34px;letter-spacing:.2px}.sub{color:var(--muted);max-width:980px;line-height:1.6;margin-top:8px;font-size:17px}
 .by{color:var(--gold);font-size:13px;text-transform:uppercase;letter-spacing:1.4px}
 .controls{display:flex;flex-wrap:wrap;gap:8px;padding:14px 32px;align-items:center}
-button{background:#1b2b22;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:14px}
+button{background:#1b2b22;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:12px 18px;cursor:pointer;font-size:16px;min-height:48px}
 button.active{background:var(--gold);color:#171207;border-color:var(--gold);font-weight:600}
-button:hover{border-color:var(--gold)} .hint{color:var(--muted);font-size:13px;margin-left:6px}
+button:hover{border-color:var(--gold)} .hint{color:var(--muted);font-size:15px;margin-left:6px}
 main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;padding:0 24px 24px}
-@media(max-width:980px){main{grid-template-columns:1fr}}
+@media(max-width:980px){main{grid-template-columns:1fr;padding:0 10px 20px}header{padding:22px 16px 6px}h1{font-size:30px}.controls{padding:12px 12px}section{padding:6px 16px 26px}aside{padding:18px 16px}}
 .mapwrap{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-svg{width:100%;height:auto;display:block;cursor:grab;touch-action:none}svg:active{cursor:grabbing}
+svg{width:100%;height:auto;display:block;cursor:grab;touch-action:pan-y}svg:active{cursor:grabbing}
 aside{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;min-height:300px}
-aside h2{margin:0 0 6px;font-size:20px}.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:12px;color:var(--muted);margin:2px 4px 2px 0}
-.rel{border-top:1px solid var(--line);padding:10px 0;font-size:14px;line-height:1.45}.rel b{color:#fff}
-.meta{color:var(--muted);font-size:12.5px}.rel a{color:var(--gold)}
+aside h2{margin:0 0 6px;font-size:24px}.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:12px;color:var(--muted);margin:2px 4px 2px 0}
+.rel{border-top:1px solid var(--line);padding:12px 0;font-size:16.5px;line-height:1.55}.rel b{color:#fff}
+.meta{color:var(--muted);font-size:14.5px}.rel a{color:var(--gold)}
 section{padding:6px 32px 30px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 .card{background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:16px}.card h3{margin:0 0 6px;font-size:16px}
 .card p{color:var(--muted);line-height:1.5;margin:0;font-size:14px}.seq{color:var(--gold);font-size:12px;text-transform:uppercase;letter-spacing:1.2px}
-.note{color:var(--muted);line-height:1.6;max-width:1050px;font-size:14px}
-.node{cursor:pointer}.node text{fill:var(--text);font-size:13px;paint-order:stroke;stroke:#0d1512;stroke-width:3px}
+.note{color:var(--muted);line-height:1.65;max-width:1050px;font-size:16.5px}
+.node{cursor:pointer}.node text{fill:var(--text);font-weight:600;paint-order:stroke;stroke:#0d1512;stroke-width:4px;pointer-events:none}
 .dim{opacity:.13}.edge{fill:none;stroke-width:2}.edge.unknown{stroke:#d9534f;stroke-dasharray:5 5}
-.legend{display:flex;gap:16px;flex-wrap:wrap;padding:10px 16px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;padding:12px 16px;color:var(--muted);font-size:15px;border-top:1px solid var(--line)}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 </style></head><body>
 <header>
@@ -40,7 +40,7 @@ documented with a source, a date, a status and a confidence level. Where evidenc
 <button data-step="2" class="active">2 · + AI capabilities</button>
 <button data-step="3">3 · + Industries</button>
 <button id="reset">Reset view</button>
-<span class="hint">Select a node to trace only its relationships. Hover to preview. Drag to pan, scroll to zoom.</span>
+<span class="hint">Tap a player to trace only its relationships and read the details below the map.</span>
 </div>
 
 <main>
@@ -51,12 +51,12 @@ documented with a source, a date, a status and a confidence level. Where evidenc
 <marker id="arrU" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9534f"/></marker>
 </defs>
 <g id="viewport">
-<circle cx="270" cy="470" r="340" fill="rgba(224,122,95,.05)" stroke="#e07a5f" stroke-dasharray="6 6"/>
-<circle cx="750" cy="470" r="320" fill="rgba(127,176,105,.06)" stroke="#7fb069" stroke-dasharray="6 6"/>
-<circle cx="1230" cy="470" r="340" fill="rgba(106,156,198,.05)" stroke="#6a9cc6" stroke-dasharray="6 6"/>
-<text x="270" y="105" text-anchor="middle" fill="#e07a5f" font-size="19" font-weight="700">CHINA</text>
-<text x="750" y="125" text-anchor="middle" fill="#7fb069" font-size="19" font-weight="700">UNITED ARAB EMIRATES</text>
-<text x="1230" y="105" text-anchor="middle" fill="#6a9cc6" font-size="19" font-weight="700">UNITED STATES</text>
+<circle id="circ-cn" fill="rgba(224,122,95,.05)" stroke="#e07a5f" stroke-width="2.5" stroke-dasharray="8 8"/>
+<circle id="circ-ae" fill="rgba(127,176,105,.06)" stroke="#7fb069" stroke-width="2.5" stroke-dasharray="8 8"/>
+<circle id="circ-us" fill="rgba(106,156,198,.05)" stroke="#6a9cc6" stroke-width="2.5" stroke-dasharray="8 8"/>
+<text id="title-cn" text-anchor="middle" fill="#e07a5f" font-weight="800">CHINA</text>
+<text id="title-ae" text-anchor="middle" fill="#7fb069" font-weight="800">UNITED ARAB EMIRATES</text>
+<text id="title-us" text-anchor="middle" fill="#6a9cc6" font-weight="800">UNITED STATES</text>
 <g id="edges"></g><g id="nodes"></g>
 </g></svg>
 <div class="legend">
@@ -246,21 +246,36 @@ const EDGES=[
 ["us-energy","signed nuclear power agreements supplying","us-microsoft","2024–2026","contracted","medium",S.nuclear,"Mostly not yet flowing; also Meta and Amazon"],
 ["us-capital","finances data-centre development for","us-meta","2025-10","closed","medium",S.capital,"Blue Owl 80% Hyperion joint venture; sector-wide private credit"]
 ];
-const CENTERS={cn:[270,470,300],ae:[750,470,282],us:[1230,470,300]};
+let CENTERS={},FONT=21,NODER=11,VBW=1500,VBH=920,MOBILE=false;
+const SHORT={"cn-bytedance":"ByteDance","cn-tsinghua":"Tsinghua/BAAI","cn-ndrc":"State Council","cn-naura":"NAURA/AMEC","cn-weride":"WeRide/Pony.ai","ae-inception":"Inception42","ae-adnoc":"ADNOC/Masdar","ae-cbuae":"Central Bank","ae-aiauth":"AI Authority","us-hbm":"HBM suppliers","us-asml":"ASML","us-microsoft":"Microsoft","us-google":"Google","us-oracle":"Oracle","us-energy":"Nuclear power","us-capital":"Private capital","us-bis":"Commerce BIS","us-tsmc":"TSMC Arizona"};
 const COLORS={cn:"#e07a5f",ae:"#7fb069",us:"#6a9cc6"};
 const byId={};NODES.forEach(n=>byId[n[0]]=n);
-// Deterministic spread layout inside each circle (phyllotaxis), infra inner, AI outer
 const pos={};
-["cn","ae","us"].forEach(c=>{
-  const list=NODES.filter(n=>n[2]===c).sort((a,b)=>a[3]-b[3]);
-  const [cx,cy,R]=CENTERS[c];
-  list.forEach((n,i)=>{
-    const t=i/Math.max(list.length-1,1);
-    const r=R*(0.18+0.78*Math.sqrt(t));
-    const a=i*2.399963 + (c==="ae"?0.7:c==="us"?1.4:0);
-    pos[n[0]]=[cx+r*Math.cos(a), cy+r*Math.sin(a)*0.92];
+function layout(){
+  MOBILE=window.innerWidth<760;
+  if(MOBILE){VBW=640;VBH=1980;FONT=27;NODER=14;
+    CENTERS={cn:[320,335,292],ae:[320,990,292],us:[320,1645,292]};
+  }else{VBW=1500;VBH=920;FONT=21;NODER=11;
+    CENTERS={cn:[262,470,248],ae:[750,470,262],us:[1238,470,248]};
+  }
+  const svgEl=document.getElementById("map");
+  svgEl.setAttribute("viewBox",`0 0 ${VBW} ${VBH}`);
+  ["cn","ae","us"].forEach(c=>{
+    const [cx,cy,R]=CENTERS[c];
+    const circ=document.getElementById("circ-"+c);
+    circ.setAttribute("cx",cx);circ.setAttribute("cy",cy);circ.setAttribute("r",R);
+    const t=document.getElementById("title-"+c);
+    t.setAttribute("x",cx);t.setAttribute("y",cy-R+ (MOBILE?44:40));
+    t.setAttribute("font-size",MOBILE?30:24);
+    const list=NODES.filter(n=>n[2]===c).sort((a,b)=>a[3]-b[3]);
+    list.forEach((n,i)=>{
+      const tt=i/Math.max(list.length-1,1);
+      const r=R*(0.16+0.72*Math.sqrt(tt));
+      const a=i*2.399963 + (c==="ae"?0.7:c==="us"?1.4:0);
+      pos[n[0]]=[cx+r*Math.cos(a), cy+18+r*Math.sin(a)*0.88];
+    });
   });
-});
+}
 const svg=document.getElementById("map"),gN=document.getElementById("nodes"),gE=document.getElementById("edges"),
 panel=document.getElementById("panel"),vp=document.getElementById("viewport");
 let step=2,selected=null;
@@ -277,6 +292,7 @@ function render(){
     p.setAttribute("d",`M${x1},${y1} Q${mx},${my} ${x2},${y2}`);
     p.setAttribute("class","edge"+(e[4]==="unverified"?" unknown":""));
     p.setAttribute("stroke",e[4]==="unverified"?"#d9534f":"#c9a86a");
+    p.setAttribute("stroke-width",MOBILE?3.5:2.5);
     p.setAttribute("marker-end",e[4]==="unverified"?"url(#arrU)":"url(#arr)");
     gE.appendChild(p);
   });
@@ -285,17 +301,20 @@ function render(){
     const [x,y]=pos[n[0]];
     const g=document.createElementNS("http://www.w3.org/2000/svg","g");
     g.setAttribute("class","node"+(selected&&!active.has(n[0])?" dim":""));
+    g.dataset.id=n[0];
+    const hit=document.createElementNS("http://www.w3.org/2000/svg","circle");
+    hit.setAttribute("cx",x);hit.setAttribute("cy",y);hit.setAttribute("r",MOBILE?42:30);
+    hit.setAttribute("fill","transparent");
     const c=document.createElementNS("http://www.w3.org/2000/svg","circle");
-    c.setAttribute("cx",x);c.setAttribute("cy",y);c.setAttribute("r",n[0]===selected?11:8);
-    c.setAttribute("fill",COLORS[n[2]]);c.setAttribute("stroke",n[0]===selected?"#fff":"#0d1512");c.setAttribute("stroke-width",2);
+    c.setAttribute("cx",x);c.setAttribute("cy",y);c.setAttribute("r",n[0]===selected?NODER+4:NODER);
+    c.setAttribute("fill",COLORS[n[2]]);c.setAttribute("stroke",n[0]===selected?"#fff":"#0d1512");c.setAttribute("stroke-width",2.5);
+    c.setAttribute("pointer-events","none");
     const t=document.createElementNS("http://www.w3.org/2000/svg","text");
     const left=x<CENTERS[n[2]][0];
-    t.setAttribute("x",x+(left?-13:13));t.setAttribute("y",y+4);
-    t.setAttribute("text-anchor",left?"end":"start");t.textContent=n[1];
-    g.appendChild(c);g.appendChild(t);
-    g.addEventListener("click",ev=>{ev.stopPropagation();select(n[0])});
-    g.addEventListener("mouseenter",()=>{if(!selected)preview(n[0])});
-    g.addEventListener("mouseleave",()=>{if(!selected)render()});
+    t.setAttribute("x",x+(left?-(NODER+7):(NODER+7)));t.setAttribute("y",y+FONT*0.36);
+    t.setAttribute("font-size",FONT);
+    t.setAttribute("text-anchor",left?"end":"start");t.textContent=SHORT[n[0]]||n[1];
+    g.appendChild(hit);g.appendChild(c);g.appendChild(t);
     gN.appendChild(g);
   });
 }
@@ -310,22 +329,26 @@ function select(id){
   rel.map(e=>`<div class="rel"><b>${byId[e[0]][1]}</b> ${e[1]} <b>${byId[e[2]][1]}</b>
   ${e[7]?`<br>${e[7]}`:""}<br><span class="meta">Date: ${e[3]} · Status: ${e[4]} · Confidence: ${e[5]} ·
   <a href="${e[6]}" target="_blank" rel="noopener">source</a></span></div>`).join("");
+  if(window.innerWidth<980)setTimeout(()=>panel.scrollIntoView({behavior:"smooth",block:"start"}),60);
 }
-svg.addEventListener("click",()=>{selected=null;render()});
 document.querySelectorAll("#controls button[data-step]").forEach(b=>b.addEventListener("click",()=>{
   step=+b.dataset.step;
   document.querySelectorAll("#controls button[data-step]").forEach(x=>x.classList.toggle("active",x===b));
   if(step===3)document.querySelector("section").scrollIntoView({behavior:"smooth"});
   render();
 }));
-// Pan and zoom
-let scale=1,tx=0,ty=0,drag=null;
+// Tap to select (reliable on touch); drag pans horizontally, vertical swipe scrolls page
+let scale=1,tx=0,ty=0,down=null;
 function apply(){vp.setAttribute("transform",`translate(${tx},${ty}) scale(${scale})`)}
-svg.addEventListener("wheel",e=>{e.preventDefault();scale=Math.min(3,Math.max(.55,scale*(e.deltaY<0?1.1:.9)));apply()},{passive:false});
-svg.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY,tx,ty]});
-window.addEventListener("pointermove",e=>{if(!drag)return;const r=svg.getBoundingClientRect();
-  tx=drag[2]+(e.clientX-drag[0])*1500/r.width;ty=drag[3]+(e.clientY-drag[1])*920/r.height;apply()});
-window.addEventListener("pointerup",()=>drag=null);
+svg.addEventListener("wheel",e=>{if(!e.ctrlKey)return;e.preventDefault();scale=Math.min(3,Math.max(.55,scale*(e.deltaY<0?1.1:.9)));apply()},{passive:false});
+svg.addEventListener("pointerdown",e=>{down=[e.clientX,e.clientY,tx,ty,e.target.closest(".node")?.dataset.id||null]});
+window.addEventListener("pointermove",e=>{if(!down)return;const dx=e.clientX-down[0],dy=e.clientY-down[1];
+  if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){const r=svg.getBoundingClientRect();
+  tx=down[2]+dx*VBW/r.width;apply()}});
+window.addEventListener("pointerup",e=>{if(!down)return;const moved=Math.hypot(e.clientX-down[0],e.clientY-down[1]);
+  const id=down[4];down=null;
+  if(moved<10){if(id)select(id);else{selected=null;render()}}});
 document.getElementById("reset").addEventListener("click",()=>{scale=1;tx=0;ty=0;selected=null;apply();render()});
-render();
+let rz;window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{layout();render()},180)});
+layout();render();
 </script></body></html>
