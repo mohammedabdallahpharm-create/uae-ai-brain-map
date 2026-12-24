@@ -310,7 +310,7 @@ function render(){
     c.setAttribute("fill",COLORS[n[2]]);c.setAttribute("stroke",n[0]===selected?"#fff":"#0d1512");c.setAttribute("stroke-width",2.5);
     c.setAttribute("pointer-events","none");
     const t=document.createElementNS("http://www.w3.org/2000/svg","text");
-    const left=x<CENTERS[n[2]][0];
+    const left=MOBILE?(x>VBW*0.62?true:x<VBW*0.38?false:x<CENTERS[n[2]][0]):x<CENTERS[n[2]][0];
     t.setAttribute("x",x+(left?-(NODER+7):(NODER+7)));t.setAttribute("y",y+FONT*0.36);
     t.setAttribute("font-size",FONT);
     t.setAttribute("text-anchor",left?"end":"start");t.textContent=SHORT[n[0]]||n[1];
