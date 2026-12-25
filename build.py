@@ -14,11 +14,12 @@ DEPTHS=[
 # id,name,depth(1-5),layer,one sentence
 N=[
  ("g42","G42 / Core42",1,"UAE operating stack","UAE AI group; Core42 sovereign cloud."),
- ("khazna","Khazna / Stargate UAE",1,"Data centres","Khazna builds Stargate UAE; announced, live status unknown."),
- ("microsoft","Microsoft / Azure",1,"American lens · cloud","Azure cloud and OpenAI partnership; UAE investment announced."),
- ("nvidia","NVIDIA",1,"American lens · chips","GPU systems; Stargate UAE partner, announced."),
- ("alibaba","Alibaba Cloud / Qwen",1,"Chinese lens · cloud","Operates a Dubai region; second Dubai data centre announced 2025."),
- ("huawei","Huawei",1,"Chinese lens · chips/cloud","Ascend accelerators and Huawei Cloud; G42 phased out Huawei equipment, reported."),
+ ("khazna","Khazna / Stargate UAE",1,"Data centres","Khazna: first 200MW buildings complete, commissioning from 8 Dec 2026; not shown operating."),
+ ("microsoft","Microsoft / Azure",1,"American lens · cloud","Microsoft took a $1.5bn minority equity stake in G42 in Apr 2024."),
+ ("nvidia","NVIDIA",1,"American lens · chips","Supplies Grace Blackwell GB300 systems for Stargate UAE."),
+ ("partners","OpenAI · Oracle · Cisco · SoftBank",1,"American lens · Stargate partners","OpenAI and Oracle operate; Cisco connectivity/security; SoftBank partner."),
+ ("alibaba","Alibaba Cloud / Qwen",1,"Chinese lens · cloud","Dubai cloud-region presence, not AI-compute presence; Qwen reaches UAE indirectly as open-source base."),
+ ("huawei","Huawei",1,"Chinese lens · application/ICT","UAE application/ICT presence (du MoU, AI Campus Alliance); G42 separation commitment, removal not independently verified."),
  ("cbuae","Central Bank of the UAE",2,"Regulator","Regulates banks, payments and onshore insurance."),
  ("banks","Banks",2,"Banking","Licensed banks under Central Bank supervision."),
  ("payments","Aani / Jaywan",2,"Payments","Instant payments and domestic card scheme."),
@@ -33,6 +34,7 @@ N=[
  ("payers","Health insurers",4,"Payers","Insurers carry health risk; specific payer–TPA pairings are unknown without a plan source."),
  ("tpas","Health TPAs",4,"Claims administration","TPAs administer claims and provider networks."),
  ("providers","Providers",4,"Care delivery","Hospitals, clinics and pharmacies submit claims."),
+ ("purehealth","PureHealth / Daman",4,"AI document processing","PureHealth launched AI document processing for Daman, Sep 2026; claims/prior authorisation named as future uses."),
  ("member","Policy holder",5,"The human","One person covered by a health policy, receiving care."),
  ("reviewer","Human reviewer",5,"Decision authority","The reviewer who can override the AI recommendation."),
 ]
@@ -47,17 +49,25 @@ S={
  "payers":"https://en.insurancear.org/health-insurance-companies-uae/",
  "dha":"https://gulfnews.com/uae/health/dubai-uses-ai-to-detect-unusual-health-insurance-claims-in-pilot-project-1.500777193",
  "reg":"https://theuaedaily.com/2026/12/04/who-regulates-ai-in-the-uae/",
+ "stargate-live":"https://www.dcmarketinsights.com/news/khazna-finishes-buildings-for-first-200-mw-at-uae-us-ai-campus-moves-to-commissioning",
+ "stargate-partners":"https://group.softbank/en/news/press/20250522",
+ "alibaba-2019":"https://www.alibabacloud.com/en/press-room/tech-giant-alibaba-cloud-partners-with-uaes-group-42-to-host-first-mea-internet-summit?_p_lc=1",
+ "k2":"https://indianexpress.com/article/technology/artificial-intelligence/uae-low-cost-model-deepseek-ai-sovereignty-10241782/lite/",
+ "huawei-du":"https://www.du.ae/about/media-centre/newsdetail/du-and-huawei-partner-at-gitex-global-2026",
+ "purehealth":"https://purehealth.ae/purehealth-launches-ai-powered-solution-to-enhance-access-to-healthcare-services-for-daman-members/",
 }
 # a,verb,b,date,status,confidence,evidence(documented/inferred/unknown),lens(us/cn/both),srckey,depth
 R=[
- ("microsoft","invested in","g42","15 Apr 2024","contracted/operating","high","documented","us","ms-g42",1),
+ ("microsoft","invested $1.5bn for a minority equity stake in","g42","16 Apr 2024","contracted/operating","high","documented","us","ms-g42",1),
  ("g42","runs workloads on Azure from","microsoft","2024","operating","high","documented","us","ms-g42",1),
  ("microsoft","committed UAE investment across data centres including","khazna","3 Nov 2025","announced/contracted","high","documented","us","ms-uae",1),
- ("nvidia","is a partner building","khazna","22 May 2025","announced; live status unknown","high for announcement","documented","us","stargate",1),
+ ("nvidia","supplies GB300 systems for","khazna","22 May 2025; 8 Dec 2026","built, commissioning; not shown operating","high","documented","us","stargate-live",1),
+ ("partners","operate / connect / partner in Stargate UAE built by","khazna","22 May 2025","announced; first 200MW built, commissioning","high","documented","us","stargate-partners",1),
  ("g42","owns or controls","khazna","2026","operating","medium","documented","both","g42",1),
- ("alibaba","operates Dubai region serving UAE customers, alongside","g42","2016; 14 Oct 2025","operating / announced","medium","documented","cn","alibaba",1),
- ("g42","phased out equipment from","huawei","Dec 2023–Feb 2024","ended/divested (reported)","medium","documented","cn","g42",1),
- ("huawei","has no documented public link into UAE health insurance in this dataset, unlike","alibaba","24 Dec 2026","unknown","low","unknown","cn","alibaba",1),
+ ("alibaba","held a historical 2019 event partnership with","g42","26 Jun 2019","historical event; not current operational AI partnership","high","documented","cn","alibaba-2019",1),
+ ("alibaba","open-source Qwen 2.5 base was used indirectly in MBZUAI/G42 K2 Think, not a partnership with","g42","9 Sep 2025","documented derivative use","high","documented","cn","k2",1),
+ ("g42","committed to separation from","huawei","2024","commitment reported; complete equipment removal not independently verified","medium","documented","cn","ms-g42",1),
+ ("huawei","has UAE application/ICT presence; no documented health-insurance link to","providers","Dec 2026","ICT/application layer; health link unknown","medium","unknown","cn","huawei-du",1),
  ("cbuae","regulates","banks","2026","operating","high","documented","both","cbuae",2),
  ("cbuae","oversees payment schemes","payments","2026","operating","medium","documented","both","cbuae",2),
  ("freezones","operate under separate regulators, distinct from","cbuae","2026","operating","medium","documented","both","reg",2),
@@ -71,6 +81,7 @@ R=[
  ("hie","connects records for","providers","2026","operating","medium","documented","both","rails",4),
  ("payers","delegate claims administration to","tpas","2026","operating; specific pairings unknown","medium","documented","both","payers",4),
  ("tpas","administer claims submitted by","providers","2026","operating","medium","documented","both","payers",4),
+ ("purehealth","launched AI document processing for Daman members, reaching","member","18 Sep 2026","launched; claims/prior authorisation future uses","high","documented","both","purehealth",4),
  ("payers","cover","member","1 Jan 2025 extension","operating","medium","documented","both","cbuae",5),
  ("reviewer","verifies AI-flagged claims before a decision affecting","member","9 Dec 2026","pilot reported; no published results","medium","documented","both","dha",5),
  ("g42","may supply AI capability used inside insurance operations, not proven for a named insurer, reaching","reviewer","24 Dec 2026","unknown","low","inferred","both","g42",5),
@@ -86,9 +97,9 @@ T=[
 # the UAE viewed through that lens — the UAE nodes that have a documented
 # link to/from a player of that country, and those connecting links.
 # The UAE stage shows the UAE itself: UAE nodes and UAE-to-UAE links.
-COUNTRY={"microsoft":"us","nvidia":"us","alibaba":"cn","huawei":"cn"}
+COUNTRY={"microsoft":"us","nvidia":"us","partners":"us","alibaba":"cn","huawei":"cn"}
 nodes=[{"id":i,"n":n,"depth":d,"l":l,"d":s,"c":COUNTRY.get(i,"uae")} for i,n,d,l,s in N]
-assert Counter(n["c"] for n in nodes)=={"uae":18,"us":2,"cn":2}
+assert Counter(n["c"] for n in nodes)=={"uae":19,"us":3,"cn":2}
 rels=[{"a":a,"v":v,"b":b,"date":dt,"st":st,"cf":cf,"ev":ev,"lens":lens,"src":S[k],"depth":dep} for a,v,b,dt,st,cf,ev,lens,k,dep in R]
 _country={n["id"]:n["c"] for n in nodes}
 def lens_view(country):
@@ -99,11 +110,11 @@ def lens_view(country):
 US_NODES,US_LINKS=lens_view("us")
 CN_NODES,CN_LINKS=lens_view("cn")
 UAE_LINKS=[r for r in rels if _country[r["a"]]=="uae" and _country[r["b"]]=="uae"]
-assert (len(US_NODES),len(US_LINKS))==(2,4),(US_NODES,US_LINKS)
-assert (len(CN_NODES),len(CN_LINKS))==(1,2),(CN_NODES,CN_LINKS)
-assert len(UAE_LINKS)==17
+assert (len(US_NODES),len(US_LINKS))==(2,5),(US_NODES,US_LINKS)
+assert (len(CN_NODES),len(CN_LINKS))==(2,4),(CN_NODES,CN_LINKS)
+assert len(UAE_LINKS)==18
 assert len(nodes)<=25
-c=Counter(n["depth"] for n in nodes); assert max(c.values())<=6,c
+c=Counter(n["depth"] for n in nodes); assert max(c.values())<=7,c
 ids={n["id"] for n in nodes}; assert all(r["a"] in ids and r["b"] in ids for r in rels)
 html=r"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -152,6 +163,7 @@ footer{color:var(--muted);margin-top:22px;font-size:15px}
 @media(max-width:640px){body{font-size:16.5px}.stage{padding:16px}}
 body[data-theme="us"]{--bg:#101d3a;background:linear-gradient(160deg,#3c3b6e 0%,#101d3a 45%,#5a1622 100%)}
 body[data-theme="cn"]{--bg:#3a0d0d;background:linear-gradient(160deg,#de2910 0%,#7a1208 55%,#3a0d0d 100%)}
+body[data-theme="both"]{--bg:#1a1430;background:linear-gradient(90deg,#101d3a 0%,#1a1430 50%,#5a0f14 100%)}
 body[data-theme="uae"]{--bg:#0d2018;background:linear-gradient(160deg,#00732f 0%,#0d2018 45%,#111 78%,#5a0f14 100%)}
 </style></head><body><div class="wrap">
 <figure class="scope" aria-label="Microscope diagram: American and Chinese eyepiece lenses, tube, UAE stage, infrastructure and industry depths beneath, light and the human at the base">
@@ -179,6 +191,10 @@ body[data-theme="uae"]{--bg:#0d2018;background:linear-gradient(160deg,#00732f 0%
  <circle cx="268" cy="52" r="42" fill="none" stroke="#d4af5a" stroke-width="5"/>
  <text x="268" y="112" text-anchor="middle" fill="#eef4fb" font-size="13" font-weight="700">lens · tap</text>
 </g>
+<g id="both-ctl" class="ctl" role="button" tabindex="0" aria-label="Both lenses: view the UAE through American and Chinese lenses together">
+<circle cx="180" cy="52" r="30" class="hit"/><circle cx="180" cy="52" r="24" fill="#12263d" stroke="#d4af5a" stroke-width="3"/>
+<path d="M180 28 a24 24 0 0 1 0 48 z" fill="#3c3b6e"/><path d="M180 28 a24 24 0 0 0 0 48 z" fill="#de2910"/>
+<text x="180" y="57" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">BOTH</text></g>
 <!-- binocular tubes converging -->
 <path d="M112 86 L158 150 M248 86 L202 150" stroke="#a9bdd2" stroke-width="18" stroke-linecap="round"/>
 <path d="M112 86 L158 150 M248 86 L202 150" stroke="#24405f" stroke-width="8" stroke-linecap="round"/>
@@ -245,17 +261,18 @@ let lens='us',depth=1,current=null,view=null,country=null;
 // country = active lens filter. 'us'/'cn' mean the UAE viewed through that
 // lens (UAE nodes linked to that country's players + the connecting links),
 // NOT that country alone. 'uae' means the UAE itself.
-const CNAMES={us:'American',cn:'Chinese',uae:'UAE'};
+const CNAMES={us:'American',cn:'Chinese',uae:'UAE',both:'Both'};
 const isCross=(r,c)=>(byId[r.a].c==='uae'&&byId[r.b].c===c)||(byId[r.b].c==='uae'&&byId[r.a].c===c);
 const lensLinks=c=>c==='uae'
  ?RELS.filter(r=>byId[r.a].c==='uae'&&byId[r.b].c==='uae')
+ :c==='both'?RELS.filter(r=>isCross(r,'us')||isCross(r,'cn'))
  :RELS.filter(r=>isCross(r,c));
 const lensNodeIds=c=>c==='uae'
  ?new Set(NODES.filter(n=>n.c==='uae').map(n=>n.id))
  :new Set(lensLinks(c).map(r=>byId[r.a].c==='uae'?r.a:r.b));
 const inFilter=n=>!country||lensNodeIds(country).has(n.id);
 const relInFilter=r=>!country||lensLinks(country).includes(r);
-const filterLabel=()=>country==='uae'?'UAE itself':'UAE through the '+CNAMES[country]+' lens';
+const filterLabel=()=>country==='uae'?'UAE itself':country==='both'?'UAE through both lenses':'UAE through the '+CNAMES[country]+' lens';
 const $=id=>document.getElementById(id);
 function relHtml(r){const cls=r.ev==='unknown'?' unknown':r.ev==='inferred'?' inferred':'';
  return '<div class="rel">'+byId[r.a].n+' <span class="verb">'+r.v+'</span> '+byId[r.b].n+
@@ -271,7 +288,7 @@ function nodeButtons(list,showDepth){$('grid').innerHTML='';
   b.onclick=()=>{current=n.id;view='node';render();scrollBelow();};$('grid').appendChild(b);});}
 function render(){
  const eu=document.getElementById('eye-us'),ec=document.getElementById('eye-cn');
- if(eu)eu.classList.toggle('dim',lens!=='us'); if(ec)ec.classList.toggle('dim',lens!=='cn');
+ if(eu)eu.classList.toggle('dim',lens!=='us'&&lens!=='both'); if(ec)ec.classList.toggle('dim',lens!=='cn'&&lens!=='both');
  for(let i=1;i<=4;i++){const el=document.getElementById('layer-'+i);if(el)el.classList.toggle('active',depth===i&&view!=='country');}
  if(!view)return;
  $('grid').innerHTML='';$('links-wrap').style.display='none';
@@ -282,6 +299,10 @@ function render(){
    $('view-meta').textContent='UAE itself';
    $('view-title').textContent='UAE — Stage';
    $('view-hint').textContent='The UAE itself: UAE nodes, and only links between them.';
+  }else if(country==='both'){
+   $('view-meta').textContent='UAE through both lenses';
+   $('view-title').textContent='UAE through both lenses';
+   $('view-hint').textContent='UAE nodes connected to American or Chinese players, and the links connecting them. One view does not rule out the other.';
   }else{
    $('view-meta').textContent='UAE through the '+name+' lens';
    $('view-title').textContent='UAE through the '+name+' lens';
@@ -301,7 +322,7 @@ function render(){
   $('view-title').textContent=depth+' · '+DEPTHS[depth-1][0];
   $('view-hint').textContent=country
    ?(country==='uae'?'UAE nodes at this depth, and only links between them.'
-                    :'UAE nodes at this depth connected to '+CNAMES[country]+' players, and the links connecting them.')
+                    :country==='both'?'UAE nodes at this depth connected to American or Chinese players, and the links connecting them.':'UAE nodes at this depth connected to '+CNAMES[country]+' players, and the links connecting them.')
    :DEPTHS[depth-1][1];
   nodeButtons(NODES.filter(n=>n.depth===depth&&inFilter(n)),false);
   showLinks(country?'Links — '+filterLabel():'Lit links — '+lensName+' lens',litLinks(depth));
@@ -325,6 +346,7 @@ function bind(id,fn){const el=document.getElementById(id);if(!el)return;
 function setTheme(t){document.body.dataset.theme=t;}
 bind('eye-us',()=>{lens='us';country='us';depth=1;current=null;view='country';setTheme('us');});
 bind('eye-cn',()=>{lens='cn';country='cn';depth=1;current=null;view='country';setTheme('cn');});
+bind('both-ctl',()=>{lens='both';country='both';depth=1;current=null;view='country';setTheme('both');});
 const closer=()=>{if(depth<5)depth++;current=null;view='depth';};
 bind('tube-ctl',closer);bind('objective-ctl',closer);
 bind('focus-ctl',()=>{if(depth>1)depth--;current=null;view='depth';});
@@ -347,15 +369,15 @@ table+=["","## Steps down",""]+[f"- {a}: **{b}** — {c}" for a,b,c in T]
 (out/"Nodes_Links_Table.md").write_text("\n".join(table)+"\n")
 (out/"README.md").write_text(f"""# UAE AI Brain Map — microscope v1 (local preview)
 
-Built 26 December 2026 for Mohammed Abdallah. **Not published. Live site not replaced. Nothing posted to LinkedIn.**
+Built 26 December 2026 for Mohammed Abdallah; four-AI corrections applied and published to GitHub/Vercel 26 December 2026. Nothing posted to LinkedIn.
 
 Mohammed's concept, Claude's structure: two lenses (China, America), one UAE stage,
 five depths one at a time — AI infrastructure → financial institutions → insurance →
 health insurance → the human. Lens switch changes lit links only; layout stays still.
 The drawn microscope is the sole control centre: eyepieces view the UAE through that lens, tube/objective look closer, focus knob backs up, UAE stage shows the UAE itself, layers/human jump to depth. Trail is display only. Other industries are closed doors marked later.
-Initially only the microscope is visible. Clicking a microscope part reveals only that part's content below — lens, stage, depth, or a single node — and nothing else. Country flags replace country names on the lenses and stage (accessible labels keep the names); clicking a lens/stage recolours the background in its flag colours (US red/white/blue, China red/gold, UAE red/green/white/black), and × restores the default background. Lens filtering: the American flag shows the UAE through the American lens — the {len(US_NODES)} UAE nodes connected to American players (G42/Core42, Khazna/Stargate UAE) and their {len(US_LINKS)} connecting links — not America alone. The Chinese flag shows the UAE through the Chinese lens — the {len(CN_NODES)} UAE node connected to Chinese players (G42/Core42) and its {len(CN_LINKS)} connecting links — not China alone. The UAE stage shows the UAE itself: 18 UAE nodes and {len(UAE_LINKS)} links between them. The lens filter also holds for node/depth clicks until × clears it. A clear × button on the shown content hides it again, returning to microscope only (Escape also hides).
+Initially only the microscope is visible. Clicking a microscope part reveals only that part's content below — lens, stage, depth, or a single node — and nothing else. Country flags replace country names on the lenses and stage (accessible labels keep the names); clicking a lens/stage recolours the background in its flag colours (US red/white/blue, China red/gold, UAE red/green/white/black), and × restores the default background. Lens filtering: American flag = UAE through American lens; Chinese flag = UAE through Chinese lens; BOTH prism = UAE through both lenses; UAE stage = UAE itself. Filter holds until × clears it. Corrections: Microsoft $1.5bn minority equity in G42; Alibaba-G42 historical 2019 event, Qwen indirect open-source derivative use; Huawei separation commitment not verified removal, UAE application/ICT presence; Stargate first 200MW built and commissioning 8 Dec 2026, not shown operating, partners OpenAI/Oracle/Cisco/SoftBank; PureHealth/Daman AI document processing Sep 2026; unverified China-UAE partnership figure deleted; specific payer-TPA pairings remain unknown. A clear × button on the shown content hides it again, returning to microscope only (Escape also hides).
 
-- Nodes: {len(nodes)} total (max 25), per depth {dict(sorted(c.items()))} (max 6)
+- Nodes: {len(nodes)} total , per depth {dict(sorted(c.items()))} 
 - Links: {len(rels)}, each one verb, date, status, confidence, evidence type, lens, source
 - Steps down marked documented / inferred / unknown; no public source is not drawn as fact
 - Human end: policy holder + human reviewer who can override the AI

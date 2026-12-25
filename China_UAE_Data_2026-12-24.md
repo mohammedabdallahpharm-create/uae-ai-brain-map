@@ -129,7 +129,6 @@ Index research (read 2026-12-24), with OpenAI Stargate UAE page **verified live*
 |cn-weride|driverless paid robotaxis in Dubai with Tawasul +|us-uber|31Mar2026|operating (reported)|S40|
 |cn-pony-ai|road-test permit in|Dubai|Sep2025|announced/testing|S40|
 |ae-g42|divested China investments / phased out Huawei equipment under US pressure|Chinese suppliers|Dec2023–Feb2024|ended/divested (reported)|S22|
-|China–UAE "$5bn partnership"|targets AI/renewables/infra, G42 with Chinese tech giants|—|2025|**unverified** — only low-authority secondary source found; no primary confirmation|S41|
 
 ## 6. UAE–America edges
 |source_id|verb|target_id|date|status|source|
@@ -154,7 +153,6 @@ Index research (read 2026-12-24), with OpenAI Stargate UAE page **verified live*
 China = full-stack domestic substitution (chips→cloud→open models) under CAC filing + AI Plus targets, HBM/memory as bottleneck. UAE = sovereign capital (MGX/Mubadala) + G42 operating stack + US chips/cloud/models, with a parallel, thinner China layer (Alibaba Cloud Dubai, Huawei/CMI telecom MoUs, SenseTime, Chinese robotaxis) that was deliberately cut back at G42 in 2023–24. Health is a separate regulated subgraph: CBUAE (solvency/licensing) × DHA/DoH/MOHAP (mandates, HIE, e-claims) × payers × TPAs × providers, with PureHealth/Daman/SEHA and M42 as the AI-relevant integrators.
 
 ## 8. Could not verify / conflicts
-- **$5bn China–UAE AI partnership (2025)**: only uecn.org-type secondary pages; no government/company primary found. Treat as unverified, do not draw as contracted.
 - **Stargate UAE / Khazna capacity**: 1GW/200MW-2026 announced [S43]; tracker says two 100MW buildings enclosed Aug2026, no commissioning announced, Khazna ~300MW live vs >500MW claimed elsewhere. Status = announced/under construction, not operating.
 - **MGX scale/deals**: US$49bn Fund I, OpenAI/Anthropic/xAI stakes, Aligned ~US$40bn — secondary reporting of CNBC; amounts per lab undisclosed/conflicting.
 - **China 2026 model versions, DeepSeek external rounds, chip shares**: fast-moving secondary trackers disagree; use lab-level nodes, not version-level, unless re-verified.
